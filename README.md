@@ -28,17 +28,18 @@ cd client && pnpm build
 # then run server; it serves client/dist
 ```
 
-## Deploy (Render + Docker)
+## Deploy (permanent, free)
 
-A `Dockerfile` and `render.yaml` are included. The image installs `yt-dlp`, `deno`, `ffmpeg` and builds the client.
+### Oracle Cloud (always free, recommended)
+```bash
+curl -fsSL https://raw.githubusercontent.com/subhranshu28-tech/Vexo/main/deploy-oracle.sh | sudo bash
+```
+See `DEPLOY.md` and `deploy-oracle.sh`.
 
-1. Push this repo to GitHub (done).
-2. In Render, choose **New → Blueprint** and select `subhranshu28-tech/Vexo`, or **New → Web Service → Docker** pointing at this repo.
-3. Render builds the image and exposes the service on port 10000.
-4. Health check: `/api/health`.
+### Render (free, sleeps)
+Use the included `render.yaml` / `Dockerfile`, or click: https://render.com/deploy?repo=https://github.com/subhranshu28-tech/Vexo
 
-Free tier sleeps after inactivity; first request may take a few seconds to wake.
-
+### Notes
 - Downloaded files are stored in `server/data/downloads/<jobId>` and auto-deleted after 24h.
 - Terabox uses a public resolver and may be unreliable depending on network/region.
 - ffmpeg is optional; without it, downloads use pre-merged formats.
