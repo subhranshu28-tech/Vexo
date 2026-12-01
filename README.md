@@ -39,7 +39,14 @@ See `DEPLOY.md` and `deploy-oracle.sh`.
 ### Render (free, sleeps)
 Use the included `render.yaml` / `Dockerfile`, or click: https://render.com/deploy?repo=https://github.com/subhranshu28-tech/Vexo
 
-### Notes
+### Vercel (frontend only)
+Deploy the React frontend to Vercel (free, permanent, global CDN):
+1. Import the repo in Vercel.
+2. Set **Build Command**: `cd client && pnpm install && pnpm build`, **Output Directory**: `client/dist`.
+3. Set env var `VITE_API_BASE` to your backend URL (e.g. the Render/Oracle URL).
+4. Deploy.
+
+> The backend (Express/yt-dlp) must be hosted separately (Render/Oracle/Fly.io) — Vercel serverless functions don't support yt-dlp/ffmpeg.
 - Downloaded files are stored in `server/data/downloads/<jobId>` and auto-deleted after 24h.
 - Terabox uses a public resolver and may be unreliable depending on network/region.
 - ffmpeg is optional; without it, downloads use pre-merged formats.

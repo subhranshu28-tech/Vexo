@@ -40,6 +40,8 @@ function fmtSize(b: number | null) {
   return (b / 1024 / 1024 / 1024).toFixed(2) + ' GB'
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
+
 export default function App() {
   const [url, setUrl] = useState('')
   const [extracting, setExtracting] = useState(false)
@@ -58,7 +60,7 @@ export default function App() {
 
   async function fetchHistory() {
     try {
-      const r = await fetch('/api/history')
+      const r = await fetch(`${API_BASE}/api/history`)
       const d = await r.json()
       setHistory(d.items || [])
     } catch {}
@@ -72,7 +74,7 @@ export default function App() {
     setInfo(null)
     setJob(null)
     try {
-      const r = await fetch('/api/extract', {
+      const r = await fetch(`${API_BASE}/api/extract`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: url.trim() }),
@@ -94,7 +96,7 @@ export default function App() {
     setJob(null)
     try {
       const sel = info.options.find((o) => o.id === format)
-      const r = await fetch('/api/download', {
+      const r = await fetch(`${API_BASE}/api/download`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: info.url, format: sel?.format || 'best', title: info.title }),
@@ -106,7 +108,7 @@ export default function App() {
       if (pollRef.current) window.clearInterval(pollRef.current)
       pollRef.current = window.setInterval(async () => {
         try {
-          const rr = await fetch(`/api/jobs/${jobId}`)
+          const rr = await fetch(`${API_BASE}/api/jobs/${jobId}`)
           const jj = await rr.json()
           setJob({ id: jobId, ...jj })
           if (jj.status === 'done' || jj.status === 'error') {
@@ -116,7 +118,7 @@ export default function App() {
             fetchHistory()
             if (jj.status === 'done') {
               // auto trigger download
-              window.location.href = `/api/file/${jobId}`
+              window.location.href = `${API_BASE}/api/file/${jobId}`
             }
           }
         } catch {}
@@ -129,7 +131,7 @@ export default function App() {
 
   async function deleteHistory(id: string) {
     try {
-      await fetch(`/api/history/${id}`, { method: 'DELETE' })
+      await fetch(`${API_BASE}/api/history/${id}`, { method: 'DELETE' })
       setHistory((h) => h.filter((x) => x.id !== id))
     } catch {}
   }
@@ -257,7 +259,7 @@ export default function App() {
                   <div className="flex items-center gap-2 text-green-700 text-sm">
                     <CheckCircle2 size={18} />
                     <span>Done — {job.filename} ({fmtSize(job.filesize || 0)})</span>
-                    <a href={`/api/file/${job.id}`} className="ml-auto text-brand font-semibold hover:underline">Download again</a>
+                    <a href={`${API_BASE}/api/file/${job.id}`} className="ml-auto text-brand font-semibold hover:underline">Download again</a>
                   </div>
                 ) : job.status === 'error' ? (
                   <div className="flex items-start gap-2 text-red-700 text-sm">
@@ -289,7 +291,7 @@ export default function App() {
                       <div className="text-sm font-medium truncate">{h.title}</div>
                       <div className="text-xs text-slate-400">{fmtSize(h.size)} · {new Date(h.createdAt).toLocaleString()}</div>
                     </div>
-                    <a href={`/api/file/${h.id}`} className="text-brand text-sm font-semibold hover:underline">Save</a>
+                    <a href={`${API_BASE}/api/file/${h.id}`} className="text-brand text-sm font-semibold hover:underline">Save</a>
                     <button onClick={() => deleteHistory(h.id)} className="text-slate-400 hover:text-red-600 transition">
                       <Trash2 size={16} />
                     </button>
