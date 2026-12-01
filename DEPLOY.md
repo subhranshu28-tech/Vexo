@@ -34,7 +34,22 @@ free, no sleep, supports system dependencies.
    ```
 8. HF builds the Docker image and serves at `https://<your-username>-vexo.hf.space`.
 
+## Oracle Cloud (always free VM) — recommended for permanent always-on
+1. Create a free Oracle Cloud account: https://www.oracle.com/cloud/free/
+2. Create an **Always Free** VM: Ampere A1 (ARM) or AMD Micro, Ubuntu 22.04/24.04.
+   - Add an ingress rule for TCP 80 (and 443) in the VCN security list.
+3. SSH into the VM and run:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/subhranshu28-tech/Vexo/main/deploy-oracle.sh | sudo bash
+   ```
+   (Or download the script from the repo and run it.)
+4. App is live at `http://<vm-public-ip>/`.
+5. (Optional) Point a domain + add Caddy/Nginx for HTTPS.
+
+The script installs Docker, clones the repo, builds the image, and runs it on port 80 with auto-restart.
+
 ## Render (alternative, sleeps on free tier)
+
 Use the included `render.yaml` (see previous instructions).
 
 ## Notes
