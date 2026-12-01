@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-ssr
+*.log
+.git
+server/data/downloads
+server/data/history.json
+.DS_Store

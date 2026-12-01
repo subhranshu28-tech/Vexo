@@ -28,7 +28,17 @@ cd client && pnpm build
 # then run server; it serves client/dist
 ```
 
-## Notes
+## Deploy (Render + Docker)
+
+A `Dockerfile` and `render.yaml` are included. The image installs `yt-dlp`, `deno`, `ffmpeg` and builds the client.
+
+1. Push this repo to GitHub (done).
+2. In Render, choose **New → Blueprint** and select `subhranshu28-tech/Vexo`, or **New → Web Service → Docker** pointing at this repo.
+3. Render builds the image and exposes the service on port 10000.
+4. Health check: `/api/health`.
+
+Free tier sleeps after inactivity; first request may take a few seconds to wake.
+
 - Downloaded files are stored in `server/data/downloads/<jobId>` and auto-deleted after 24h.
 - Terabox uses a public resolver and may be unreliable depending on network/region.
 - ffmpeg is optional; without it, downloads use pre-merged formats.
